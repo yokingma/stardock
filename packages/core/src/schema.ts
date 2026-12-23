@@ -1,0 +1,27 @@
+export const SCHEMA = `
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS repositories (
+ id TEXT PRIMARY KEY, source TEXT NOT NULL, source_version TEXT NOT NULL,
+ is_starred INTEGER NOT NULL DEFAULT 1, access_status TEXT NOT NULL DEFAULT 'accessible',
+ readme TEXT NOT NULL DEFAULT '', readme_status TEXT NOT NULL DEFAULT 'pending',
+ readme_private INTEGER NOT NULL DEFAULT 0,
+ personal TEXT NOT NULL DEFAULT '{"note":"","tags":[]}', enrichment TEXT,
+ seen_run INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS lists (id TEXT PRIMARY KEY, data TEXT NOT NULL, rule TEXT NOT NULL DEFAULT '');
+CREATE TABLE IF NOT EXISTS memberships (
+ list_id TEXT NOT NULL REFERENCES lists(id) ON DELETE CASCADE,
+ repository_id TEXT NOT NULL REFERENCES repositories(id) ON DELETE CASCADE,
+ PRIMARY KEY (list_id, repository_id)
+);
+CREATE TABLE IF NOT EXISTS sync_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS agent_contexts (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS suggestions (id TEXT PRIMARY KEY, repository_id TEXT NOT NULL REFERENCES repositories(id), data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS list_rule_access (list_id TEXT PRIMARY KEY REFERENCES lists(id) ON DELETE CASCADE, allow_default INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS suppressed_adjustments (adjustment_key TEXT PRIMARY KEY, suppressed INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS batch_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS create_list_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS list_management_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS management_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS empty_list_cleanup_plans (id TEXT PRIMARY KEY, data TEXT NOT NULL);
+`;
