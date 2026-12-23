@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+- Add CI and release-time validation for documentation links and project Skills.
+
 - Add public installation, usage, contribution, privacy and security documentation, a documentation index and an MIT license.
 - Add project-local Skill validation and isolated CLI workflow checks to the development tooling.
 

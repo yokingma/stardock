@@ -27,6 +27,7 @@ jobs:
       - name: Verify
         run: |
           pnpm docs:check
+          pnpm skill:validate
           pnpm typecheck
           pnpm test
           pnpm build

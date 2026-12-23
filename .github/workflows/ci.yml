@@ -28,6 +28,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Verify documentation
         run: pnpm docs:check
+      - name: Verify project Skills
+        run: pnpm skill:validate
       - name: Typecheck
         run: pnpm typecheck
       - name: Test
