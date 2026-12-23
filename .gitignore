@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.data/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+.playwright-mcp/
+docs/validation/*-evidence.json
+.DS_Store
+.workbuddy/memory/

@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "strict": true, "esModuleInterop": true, "skipLibCheck": true,
+    "resolveJsonModule": true, "noEmit": true, "jsx": "react-jsx",
+    "types": ["node", "vitest/globals"], "baseUrl": ".",
+    "paths": {"@/*": ["apps/web/src/*"]}
+  },
+  "include": ["apps", "packages", "scripts", "vitest.config.ts"]
+}
