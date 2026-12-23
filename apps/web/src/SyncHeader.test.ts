@@ -49,6 +49,7 @@ it("uses the project logo in the workbench header", () => {
     }));
     expect(html).toContain('src="/brand/logo.png"');
     expect(html).toContain('alt=""');
+    expect(html).toContain(">StarDock</h1>");
   } finally {
     vi.unstubAllGlobals();
   }

@@ -9,8 +9,10 @@ it("serves root and built assets from a stable absolute directory without exposi
   try {
     const web = join(directory, "web");
     mkdirSync(join(web, "assets"), { recursive: true });
+    mkdirSync(join(web, "brand"), { recursive: true });
     writeFileSync(join(web, "index.html"), "<h1>Workbench</h1>");
     writeFileSync(join(web, "assets", "app.js"), "window.workbench=true;");
+    writeFileSync(join(web, "brand", "logo.png"), "logo-bytes");
     writeFileSync(join(directory, "private.txt"), "must not be served");
     const app = new Hono();
     mountStatic(app, web);
@@ -18,6 +20,9 @@ it("serves root and built assets from a stable absolute directory without exposi
     expect(
       await (await app.request("http://localhost/assets/app.js")).text(),
     ).toBe("window.workbench=true;");
+    expect(
+      await (await app.request("http://localhost/brand/logo.png")).text(),
+    ).toBe("logo-bytes");
     expect((await app.request("http://localhost/private.txt")).status).toBe(
       404,
     );

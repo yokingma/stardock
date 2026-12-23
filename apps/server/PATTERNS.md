@@ -75,3 +75,4 @@
 - Runtime stop enters the same queue as remote work and closes the HTTP server before releasing database ownership.
 
 - Initial existing-category application checks task scope before synchronization and requires a complete synchronized result in the shared queue before core revalidates current category/member eligibility.
+- `mountStatic` serves the built entry point, JavaScript and CSS assets, and brand assets from the web distribution directory without exposing neighboring files.

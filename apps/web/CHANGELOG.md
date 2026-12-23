@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rename the visible workbench heading and document title to StarDock.
+
 - Centralize saved-task execution interaction for batch classification and empty-category cleanup, including confirmation, busy state, progress messaging, error recovery and completion callbacks.
 
 - Show accessible progress feedback and lock confirmation controls during GitHub mutations; keep completed management outcomes visible after the confirmation dialog closes.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Serve production brand assets from `/brand/*` so the workbench logo and favicon load on the loopback server.
+
 - Return the persisted classification preview from create and edit routes, including when GitHub management is unavailable.
 
 - Confirm a failed category ID lookup against the complete remote List collection and reconcile a locally cached category when the collection proves it was already deleted.

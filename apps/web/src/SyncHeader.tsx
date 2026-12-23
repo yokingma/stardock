@@ -55,7 +55,7 @@ export function SyncHeader({ data, error, onSync, onRefreshMaterials }: Props) {
       <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <div className="flex min-w-0 items-center gap-3">
           <img src="/brand/logo.png" alt="" className="size-8 shrink-0 rounded-md object-cover" />
-          <h1 className="m-0 text-lg font-semibold tracking-tight">Star 工作台</h1>
+          <h1 className="m-0 text-lg font-semibold tracking-tight">StarDock</h1>
           <span className="hidden border-l border-border pl-3 text-xs text-muted-foreground sm:inline">{data?.account?.login || "本机收藏"}</span>
         </div>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
