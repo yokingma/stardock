@@ -11,3 +11,4 @@ coverage/
 docs/validation/*-evidence.json
 .DS_Store
 .workbuddy/memory/
+.scratch/
