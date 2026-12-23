@@ -1,0 +1,1 @@
+{ "name": "@gh-stars/cli", "private": true, "type": "module", "dependencies": { "@gh-stars/core": "workspace:*" } }
