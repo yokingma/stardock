@@ -1,4 +1,4 @@
-# GitHub Star 工作台
+# StarDock
 
 供个人在本机通过浏览器浏览、搜索和管理 GitHub 星标项目及分类的工作台。
 

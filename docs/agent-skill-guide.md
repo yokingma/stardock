@@ -5,10 +5,10 @@
 ## 使用前准备
 
 1. 完成[环境准备](../README.md#环境要求)。
-2. 进入 `gh-stars` 项目根目录，在项目范围安装 Skill。项目级安装让 Skill 使用当前项目的 CLI、配置和本地数据。不要使用 `-g` 或 `--global`。
+2. 进入 `stardock` 项目根目录，在项目范围安装 Skill。项目级安装让 Skill 使用当前项目的 CLI、配置和本地数据。不要使用 `-g` 或 `--global`。
 
    ```sh
-   npx skills add yokingma/gh-stars --skill manage-github-stars
+   npx skills add yokingma/stardock --skill manage-github-stars
    ```
 
    `npx skills` 会将 Skill 安装到当前项目中可用的 Agent 目录。需要指定目标 Agent 时，在命令末尾追加 `--agent <agent>`。Skill 的源码和参考资料见 [`skills/manage-github-stars`](../skills/manage-github-stars/SKILL.md)。

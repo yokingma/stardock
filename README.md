@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="apps/web/public/brand/logo.png" alt="GitHub Star 工作台" width="128" />
+  <img src="apps/web/public/brand/logo.png" alt="StarDock 本地可视化工作台" width="128" />
 </p>
 
-# GitHub Star 工作台
+# StarDock
 
 <a name="项目能力"></a>
 
 ## 项目简介
 
-GitHub Stars 很容易积累，却很难在需要时找回来。当收藏达到数百或数千个项目，官方页面很难按照自己的记忆和使用场景检索、回顾与维护。GitHub Star 工作台把这些收藏带回本机，提供可搜索的同步快照、个人标签和备注，并支持在确认后整理 GitHub Lists，让“收藏过”变成“以后找得到、用得上”。
+GitHub Stars 很容易积累，却很难在需要时找回来。当收藏达到数百或数千个项目，官方页面很难按照自己的记忆和使用场景检索、回顾与维护。StarDock 是 GitHub Stars 本地可视化工作台，结合 Agent 与 Skill，把这些收藏带回本机，提供可搜索的同步快照、个人标签和备注，并支持在确认后整理 GitHub Lists，让“收藏过”变成“以后找得到、用得上”。
 
 在本机找回收藏过的 GitHub 仓库，记录个人标签和备注，并预览 GitHub Lists 的调整。可以用浏览器操作，也可以让宿主 Agent 整理资料。
 
@@ -17,16 +17,16 @@ GitHub Stars 很容易积累，却很难在需要时找回来。当收藏达到�
 工作台提供收藏浏览、关键词检索和分类整理界面。
 
 <p align="center">
-  <img src="docs/assets/screenshots/workbench-overview.png" alt="GitHub Star 工作台总览" width="960" />
+  <img src="docs/assets/screenshots/workbench-overview.png" alt="StarDock 工作台总览" width="960" />
 </p>
 
 <p align="center">
-  <img src="docs/assets/screenshots/workbench-search-and-management.png" alt="GitHub Star 工作台中的收藏检索和分类管理" width="960" />
+  <img src="docs/assets/screenshots/workbench-search-and-management.png" alt="StarDock 中的收藏检索和分类管理" width="960" />
 </p>
 
 ## 你可以用它做什么
 
-GitHub Star 工作台围绕同一份本地收藏资料提供两种入口。它们适合不同的任务，可以单独使用，也可以组合使用。
+StarDock 围绕同一份本地收藏资料提供浏览器工作台和 Agent Skill 两种入口。它们适合不同的任务，可以单独使用，也可以组合使用。
 
 | 入口 | 适合做什么 | 主要能力 |
 | --- | --- | --- |
@@ -76,16 +76,16 @@ pnpm start
 
 ### 安装 Agent Skill
 
-如果你使用支持项目 Skill 的宿主 Agent，请在 `gh-stars` 项目根目录（包含 `package.json` 的目录）执行 `npx skills`，将 `manage-github-stars` 安装到项目范围：
+如果你使用支持项目 Skill 的宿主 Agent，请在 `stardock` 项目根目录（包含 `package.json` 的目录）执行 `npx skills`，将 `manage-github-stars` 安装到项目范围：
 
 ```sh
-npx skills add yokingma/gh-stars --skill manage-github-stars
+npx skills add yokingma/stardock --skill manage-github-stars
 ```
 
 项目级安装让 Skill 使用当前项目的 CLI、配置和本地数据。不要添加 `-g` 或 `--global`，否则 Skill 会脱离这个项目的运行上下文。需要指定目标 Agent 时，追加 `--agent`，例如：
 
 ```sh
-npx skills add yokingma/gh-stars --skill manage-github-stars --agent claude-code
+npx skills add yokingma/stardock --skill manage-github-stars --agent claude-code
 ```
 
 安装完成后，让宿主 Agent 使用 `manage-github-stars` 搜索收藏、生成项目摘要，或按分类目标规划和整理 GitHub Lists。例如，可以要求它“找出我收藏的前端项目，规划归入 Frontend 分类的方案”。Agent 会先返回项目依据和变更预览，确认后才执行远端分类调整。首次使用前需要先完成一次同步。参见 [Agent Skill 使用指南](docs/agent-skill-guide.md#使用前准备)。

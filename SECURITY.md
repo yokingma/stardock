@@ -1,6 +1,6 @@
 # 安全策略
 
-GitHub Star 工作台面向单用户，运行在用户自己的电脑上。安全边界和本地资料范围见[安全与隐私说明](docs/security-and-privacy.md)。
+StarDock 面向单用户，运行在用户自己的电脑上。安全边界和本地资料范围见[安全与隐私说明](docs/security-and-privacy.md)。
 
 ## 报告安全问题
 
