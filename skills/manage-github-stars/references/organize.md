@@ -1,0 +1,11 @@
+# Organize starred material
+
+Start with `pnpm --silent cli read` for changed or unorganized material. The default read provides names, descriptions, Topics, permitted existing summaries and `materialSources` with provided fields, omitted fields and gaps. Reuse these valid context receipts. Read `--id ID --include-readme` only for projects whose purpose needs more evidence, retaining the current task's scope flags. Process manageable batches. After saving summaries, read the first changed batch again instead of advancing an offset through a shrinking changed set. Use `--all`, `--id ID`, or `--list ID` only for the requested scope.
+
+Draft concise source-backed summaries and classification suggestions from the provided fields and permitted category rules. Keep current Lists unless the user asks for structural changes. A project may belong to several Lists; adding a category preserves other memberships unless their removal is an explicit reviewed suggestion. When evidence establishes the primary purpose but category boundaries overlap slightly, choose the best fit and give a short reason in the batch preview. Defer judgment only when material is missing or the purpose cannot be determined.
+
+Use `pnpm --silent cli submit /path/results.json` with the envelope in [submission](submission.md). Inspect every receipt and retain accepted results. If submission is interrupted, run `pnpm --silent cli read` again, then submit the first batch in the current changed or unorganized set with `pnpm --silent cli submit /path/results.json`. Repeat until that set is empty. Do not reuse an old `--offset` against a shrinking set. Source-version or material receipts that are stale require a new read and reconsideration; never edit a version to bypass validation.
+
+The existing local suggestion flow does not itself apply GitHub changes. For category organization or cleanup, present the pending suggestions and wait for the project's explicit preview-and-confirm management flow before any remote write. Do not describe a saved suggestion as an executed operation.
+
+When the user asks to plan or restructure categories, merge existing Lists, or execute membership changes, continue with [category management](management.md). This enrichment branch supplies summaries and pending suggestions; it is not the two-stage classification-plan workflow.
